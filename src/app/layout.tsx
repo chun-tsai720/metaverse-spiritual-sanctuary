@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: { default: "元宇宙靈性探索平台 · Metaverse Spiritual Sanctuary", template: "%s · Sanctuary" },
-  description: "八座入口的沉浸式 3D 靈性探索：塔羅、星盤等。自備 AI 金鑰，文化探索與自我反思。",
+  description: "五座入口的沉浸式 3D 靈性探索：塔羅、星盤等。自備 AI 金鑰，文化探索與自我反思。",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

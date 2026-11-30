@@ -4,6 +4,9 @@ import type { Metadata } from "next";
 import { WORLDS, getWorld } from "@/lib/worlds";
 import Tarot from "@/components/Tarot";
 import Astrology from "@/components/Astrology";
+import Oracle from "@/components/Oracle";
+import Numerology from "@/components/Numerology";
+import Mayan from "@/components/Mayan";
 
 export function generateStaticParams() { return WORLDS.map((w) => ({ slug: w.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -22,7 +25,7 @@ export default async function WorldPage({ params }: { params: Promise<{ slug: st
       <p className="text-sm opacity-60">{w.en}</p>
       <p className="mt-4 opacity-80">{w.tagline}</p>
       <div className="mt-10">
-        {w.slug === "tarot" ? <Tarot /> : w.slug === "astrology" ? <Astrology /> : (
+        {w.slug === "tarot" ? <Tarot /> : w.slug === "astrology" ? <Astrology /> : w.slug === "oracle" ? <Oracle /> : w.slug === "numerology" ? <Numerology /> : w.slug === "mayan" ? <Mayan /> : (
           <div className="border border-white/15 p-6 text-sm leading-7">
             <p className="text-[var(--accent)]">預覽中 · Coming soon</p>
             <p className="mt-2 opacity-80">這個世界的互動體驗與計算引擎尚未完成。依規劃，將使用經驗證的演算法計算，AI 僅負責反思文字，不會顯示模擬結果冒充真實計算。</p>

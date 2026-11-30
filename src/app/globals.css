@@ -19,3 +19,16 @@ body {
 
 body{background:#05030c;color:#ece8f5}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+/* 3D card stage: cards are "drawn" out of the deck toward the viewer */
+@keyframes card-draw {
+  from { opacity: 0; transform: translate3d(0, 140px, -420px) rotateX(55deg) rotateZ(-6deg) scale(.55); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0) rotateZ(0) scale(1); }
+}
+.card-enter { animation: card-draw .9s cubic-bezier(.2,.8,.2,1) both; transform-style: preserve-3d; }
+.card3d { transform: translateZ(70px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .18s ease-out; transform-style: preserve-3d; }
+.card3d:hover { transform: translateZ(110px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.card-face { box-shadow: 0 40px 70px -20px rgba(0,0,0,.85), 0 0 40px -10px var(--accent); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.card-stage { perspective: 1100px; perspective-origin: 50% 30%; }
+.card-floor { background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 65%); }

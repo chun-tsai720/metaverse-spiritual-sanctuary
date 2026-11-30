@@ -3,6 +3,7 @@ import { useState } from "react";
 import { MAJOR_ARCANA } from "@/lib/tarot";
 import { hashSeed, mulberry32, seededShuffle } from "@/lib/seed";
 import Interpret from "./Interpret";
+import Card3D from "./Card3D";
 
 const SPREADS: Record<string, string[]> = {
   "單張": ["指引"],
@@ -40,22 +41,24 @@ export default function Tarot() {
         </label>
         <button onClick={draw} className="border border-[var(--accent)] px-4 py-2 text-sm text-[var(--accent)] hover:bg-[var(--accent)] hover:text-black">洗牌並抽牌</button>
       </div>
-      <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-6 md:grid-cols-5" style={{ perspective: 1000 }}>
-        {drawn.map((d, k) => {
-          const c = MAJOR_ARCANA[d.i];
-          return (
-            <button key={k} onClick={() => setFlipped((f) => f.map((v, j) => (j === k ? true : v)))} aria-label={flipped[k] ? `${POS[k]}：${c.zh}${d.rev ? "逆位" : "正位"}` : `翻開${POS[k]}之牌`}
-              className="relative aspect-[2/3] transition-transform duration-700 [transform-style:preserve-3d] motion-reduce:duration-0" style={{ transform: flipped[k] ? "rotateY(180deg)" : "none" }}>
-              <span className="absolute inset-0 flex items-center justify-center border border-[var(--accent)] bg-[radial-gradient(circle,#2b1650,#0b0618)] text-3xl text-[var(--accent)] [backface-visibility:hidden]">✦</span>
-              <span className="absolute inset-0 flex [transform:rotateY(180deg)] flex-col items-center justify-center gap-2 border border-[var(--accent)] bg-[#120a24] p-2 text-center [backface-visibility:hidden]">
-                <span className="text-[10px] opacity-60">{POS[k]}</span>
-                <span className={`text-xl ${d.rev ? "rotate-180" : ""}`}>{c.zh}</span>
-                <span className="text-[11px] opacity-70">{c.en}{d.rev ? " · 逆位" : ""}</span>
-                <span className="text-[11px] opacity-80">{c.key}</span>
-              </span>
-            </button>
-          );
-        })}
+      <div className="card-stage relative mt-8">
+        <div className="card-floor pointer-events-none absolute inset-x-0 bottom-0 h-1/2" />
+        <div className="relative grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-8 md:grid-cols-5" style={{ transformStyle: "preserve-3d" }}>
+          {drawn.map((d, k) => {
+            const c = MAJOR_ARCANA[d.i];
+            return (
+              <Card3D key={`${used}-${k}`} index={k} flipped={flipped[k]} label={flipped[k] ? `${POS[k]}：${c.zh}${d.rev ? "逆位" : "正位"}` : `翻開${POS[k]}之牌`}
+                onClick={() => setFlipped((f) => f.map((v, j) => (j === k ? true : v)))}
+                back={<span className="flex h-full items-center justify-center bg-[radial-gradient(circle,#2b1650,#0b0618)] text-4xl text-[var(--accent)]">✦</span>}
+                front={<span className="flex h-full flex-col items-center justify-center gap-2 bg-[#120a24] p-2 text-center">
+                  <span className="text-[10px] opacity-60">{POS[k]}</span>
+                  <span className={`text-2xl ${d.rev ? "rotate-180" : ""}`}>{c.zh}</span>
+                  <span className="text-[11px] opacity-70">{c.en}{d.rev ? " · 逆位" : ""}</span>
+                  <span className="text-[11px] opacity-80">{c.key}</span>
+                </span>} />
+            );
+          })}
+        </div>
       </div>
       {used && <p className="mt-4 text-xs opacity-60">本次 Seed：<code>{used}</code>（貼回上方欄位即可重現）</p>}
       {drawn.length > 0 && flipped.every(Boolean) && <Interpret context={ctx} />}

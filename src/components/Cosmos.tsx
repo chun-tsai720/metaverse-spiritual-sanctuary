@@ -33,11 +33,11 @@ export default function Cosmos() {
         <header>
           <p className="text-xs tracking-[0.4em] opacity-70">METAVERSE SPIRITUAL SANCTUARY</p>
           <h1 className="mt-3 text-4xl font-light tracking-widest sm:text-6xl">元宇宙靈性<br />探索平台</h1>
-          <p className="mt-4 max-w-md text-sm opacity-75">八座入口，八種觀看自我的方式。文化探索與自我反思，非科學預測。</p>
+          <p className="mt-4 max-w-md text-sm opacity-75">五座入口，五種觀看自我的方式。文化探索與自我反思，非科學預測。</p>
         </header>
-        <nav aria-label="八大靈性世界" className="pointer-events-auto">
+        <nav aria-label="靈性世界" className="pointer-events-auto">
           <p className="mb-2 h-5 text-sm" aria-live="polite">{active ? `${active.zh} — ${active.tagline}` : mode === "3d" ? "拖曳旋轉、點擊光環進入；或使用下方清單" : ""}</p>
-          <ul className="grid grid-cols-2 gap-px bg-white/10 sm:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-px bg-white/10 sm:grid-cols-5">
             {WORLDS.map((w, i) => (
               <li key={w.slug} className="bg-[#05030c]/80 backdrop-blur-sm">
                 <Link href={`/worlds/${w.slug}`} onMouseEnter={() => setHovered(i)} onMouseLeave={() => setHovered(null)} onFocus={() => setHovered(i)} onBlur={() => setHovered(null)}
