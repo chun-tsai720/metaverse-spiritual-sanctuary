@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import ResultQR from "./ResultQR";
 import { DEFAULT_MODEL, clearByok, loadByok, saveByok, type Provider } from "@/lib/byok";
 
 export default function Interpret({ context }: { context: string }) {
@@ -29,6 +30,8 @@ export default function Interpret({ context }: { context: string }) {
 
   const field = "w-full border border-white/20 bg-black/40 px-3 py-2 text-sm focus:outline-2 focus:outline-[var(--accent)]";
   return (
+    <>
+    <ResultQR context={context} />
     <section aria-labelledby="ai-h" className="mt-10 border border-white/15 p-5">
       <h2 id="ai-h" className="text-lg tracking-widest">AI 反思解讀（自備金鑰）</h2>
       <p className="mt-2 text-xs opacity-70">
@@ -58,5 +61,6 @@ export default function Interpret({ context }: { context: string }) {
       {err && <p role="alert" className="mt-3 text-sm text-red-300">{err}</p>}
       {text && <div className="mt-4 whitespace-pre-wrap text-sm leading-7">{text}</div>}
     </section>
+    </>
   );
 }
